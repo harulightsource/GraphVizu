@@ -37,7 +37,7 @@ public class GraphvizJdkEngine extends AbstractGraphvizEngine {
     }
 
     @Override
-    public EngineResult execute(String src, Options options) {
-        return engine.execute(src, options);
+    public EngineResult execute(String src, Options options, Rasterizer rasterizer) {
+        return engine.execute(src, options, rasterizer);
     }
 }

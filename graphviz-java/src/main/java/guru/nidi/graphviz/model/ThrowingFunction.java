@@ -18,4 +18,12 @@ package guru.nidi.graphviz.model;
 @FunctionalInterface
 public interface ThrowingFunction<T, R> {
     R apply(T t) throws Exception;
+
+    default R applyNotThrowing(T t) {
+        try {
+            return apply(t);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
