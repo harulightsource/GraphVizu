@@ -17,12 +17,19 @@ package guru.nidi.graphviz.engine;
 
 import javax.annotation.Nullable;
 
+import static guru.nidi.graphviz.engine.IoUtils.isOnClasspath;
+
 public class GraphvizV8Engine extends AbstractJsGraphvizEngine {
+    static boolean AVAILABLE = AbstractJsGraphvizEngine.AVAILABLE && isOnClasspath("com.eclipsesource.v8.V8");
+
     public GraphvizV8Engine() {
         this(null);
     }
 
     public GraphvizV8Engine(@Nullable String extractionPath) {
         super(true, () -> new V8JavascriptEngine(extractionPath));
+        if (!AVAILABLE) {
+            throw new MissingDependencyException("V8 engine is not available.", "com.eclipsesource.j2v8:j2v8_*");
+        }
     }
 }
