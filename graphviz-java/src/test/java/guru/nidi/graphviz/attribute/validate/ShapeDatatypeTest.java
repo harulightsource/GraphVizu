@@ -17,25 +17,21 @@ package guru.nidi.graphviz.attribute.validate;
 
 import org.junit.jupiter.api.Test;
 
-import static guru.nidi.graphviz.attribute.validate.ValidatorMessage.Severity.ERROR;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+class ShapeDatatypeTest extends DatatypeTestBase {
+    ShapeDatatypeTest() {
+        super(new ShapeDatatype());
+    }
 
-class ShapeDatatypeTest {
     @Test
     void shapeOk() {
-        assertNull(new ShapeDatatype().validate("record"));
-        assertNull(new ShapeDatatype().validate("Mrecord"));
-        assertNull(new ShapeDatatype().validate("diamond"));
-        assertNull(new ShapeDatatype().validate("box3d"));
+        assertOk("record");
+        assertOk("Mrecord");
+        assertOk("diamond");
+        assertOk("box3d");
     }
 
     @Test
     void shapeNok() {
-        assertMessage("has the invalid shape 'bla'.", new ShapeDatatype().validate("bla"));
-    }
-
-    private void assertMessage(String message, ValidatorMessage actual) {
-        assertEquals(new ValidatorMessage(ERROR, "", message), actual);
+        assertMessage("has the invalid shape 'bla'.", "bla");
     }
 }
