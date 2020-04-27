@@ -15,11 +15,9 @@
  */
 package guru.nidi.graphviz.model;
 
-import guru.nidi.graphviz.attribute.Label;
+import guru.nidi.graphviz.attribute.Named;
 
-public interface LinkTarget {
-    Label name();
-
+public interface LinkTarget extends Named {
     Link linkTo();
 
     LinkSource asLinkSource();
