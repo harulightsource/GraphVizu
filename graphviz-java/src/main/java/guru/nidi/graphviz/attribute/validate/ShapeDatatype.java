@@ -18,28 +18,15 @@ package guru.nidi.graphviz.attribute.validate;
 import guru.nidi.graphviz.attribute.Shape;
 
 import java.util.Set;
-import java.util.stream.Stream;
 
 import static guru.nidi.graphviz.attribute.validate.ValidatorMessage.Severity.ERROR;
-import static java.util.stream.Collectors.toSet;
 
 class ShapeDatatype extends Datatype {
     private static final Set<String> NAMES = shapeNames();
 
     private static Set<String> shapeNames() {
-        final Set<String> names = Stream.of(Shape.class.getFields())
-                .filter(f -> f.getType() == Shape.class)
-                .map(f -> {
-                    try {
-                        return ((Shape) f.get(null)).value;
-                    } catch (ReflectiveOperationException e) {
-                        throw new AssertionError(e);
-                    }
-                })
-                .collect(toSet());
+        final Set<String> names = fieldNames(Shape.class);
         names.add("polygon");
-        names.add("record");
-        names.add("Mrecord");
         return names;
     }
 

@@ -20,13 +20,3 @@ package guru.nidi.graphviz.attribute;
  */
 public interface For {
 }
-
-interface ForGraphLink extends ForGraph, ForLink {
-}
-
-interface ForGraphNode extends ForGraph, ForNode {
-}
-
-interface ForNodeLink extends ForNode, ForLink {
-}
-
